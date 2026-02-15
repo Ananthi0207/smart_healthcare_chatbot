@@ -1,0 +1,15 @@
+{
+  "ஜ்வரம்": ["fever"],
+  "காய்ச்சல்": ["fever"],
+  "எண்ணெய்": ["cough"],
+  "தூக்கம்": ["fatigue"],
+  "தலைவலி": ["headache"],
+  "மார்பு வலி": ["chest_pain"],
+  "வயிற்று வலி": ["abdominal_pain"],
+  "கண் வலி": ["eye_pain"],
+  "ரணம்": ["skin_rash"],
+  "குளிர்": ["chills"],
+  "வாந்தி": ["vomiting"],
+  "சோர்வு": ["fatigue"],
+  "சுவாச சிரமம்": ["shortness_of_breath"]
+}

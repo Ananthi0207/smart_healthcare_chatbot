@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart AI Healthcare Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #ffffff);
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #1565c0;
+}
+
+textarea {
+    width: 100%;
+    height: 110px;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    resize: none;
+    margin-top: 15px;
+}
+
+button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    width: 100%;
+    background-color: #1565c0;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #0d47a1;
+}
+
+.secondary-btn {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    margin-right: 8px;
+}
+
+.secondary-btn:hover {
+    background-color: #bbdefb;
+}
+
+.prediction-card {
+    background: #f1f8e9;
+    padding: 15px;
+    margin-top: 12px;
+    border-left: 5px solid #43a047;
+    border-radius: 8px;
+}
+
+.emergency {
+    background: #ffebee;
+    color: #b71c1c;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.error {
+    background: #fff3e0;
+    color: #e65100;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.history-item {
+    background: #f5f5f5;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🩺 Smart AI Healthcare Assistant</h1>
+
+<div class="top-controls">
+    <div>
+        <button class="secondary-btn" onclick="setLanguage('en')">English</button>
+        <button class="secondary-btn" onclick="setLanguage('ta')">தமிழ்</button>
+    </div>
+
+    <div>
+        <button class="secondary-btn" onclick="startVoice()">🎤 Speak</button>
+
+        <label class="secondary-btn">
+            📷 Upload Image
+            <input type="file" hidden onchange="uploadImage(event)">
+        </label>
+    </div>
+</div>
+
+<textarea id="symptomsInput"
+placeholder="Describe your symptoms...
+Example: I have fever and headache for 2 days"></textarea>
+
+<button class="primary-btn" onclick="predict()">Predict Disease</button>
+
+<div id="result"></div>
+
+<button class="secondary-btn" style="width:100%; margin-top:20px;" onclick="loadHistory()">View History</button>
+<div id="history"></div>
+
+<div class="footer">
+⚠ Educational purpose only. Not a medical diagnosis.
+</div>
+
+</div>
+
+<script>
+
+let currentLanguage = "en";
+
+/* Language Toggle */
+function setLanguage(lang) {
+    currentLanguage = lang;
+
+    if (lang === "ta") {
+        document.getElementById("symptomsInput").placeholder =
+        "உங்கள் அறிகுறிகளை எழுதுங்கள்...";
+    } else {
+        document.getElementById("symptomsInput").placeholder =
+        "Describe your symptoms...";
+    }
+}
+
+/* Text Prediction */
+function predict() {
+    const input = document.getElementById("symptomsInput").value;
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "⏳ Predicting...";
+
+    fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symptoms: input })
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        resultDiv.innerHTML = "";
+
+        if (data.emergency) {
+            resultDiv.innerHTML =
+            `<div class="emergency">${data.message}</div>`;
+            return;
+        }
+
+        if (data.error) {
+            resultDiv.innerHTML =
+            `<div class="error">${data.error}</div>`;
+            return;
+        }
+
+        data.top_predictions.forEach((item, index) => {
+            resultDiv.innerHTML += `
+            <div class="prediction-card">
+                <strong>Prediction ${index + 1}:</strong> ${item.disease}<br>
+                Confidence: ${item.confidence}%
+            </div>`;
+        });
+    });
+}
+
+/* Voice Input */
+function startVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice recognition not supported in this browser");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = currentLanguage === "ta" ? "ta-IN" : "en-IN";
+
+    recognition.onresult = function(event) {
+        document.getElementById("symptomsInput").value =
+        event.results[0][0].transcript;
+    };
+
+    recognition.start();
+}
+
+/* Image Upload + OCR + Prediction */
+function uploadImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    document.getElementById("result").innerHTML =
+    "⏳ Extracting text from image...";
+
+    fetch("/upload_image", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        let output = "";
+
+        if (data.extracted_text) {
+            output += `<div class="prediction-card">
+                        <strong>Extracted Text:</strong> ${data.extracted_text}
+                      </div>`;
+        }
+
+        if (data.top_predictions && data.top_predictions.length > 0) {
+            data.top_predictions.forEach((item, index) => {
+                output += `
+                <div class="prediction-card">
+                    <strong>Prediction ${index + 1}:</strong> ${item.disease}<br>
+                    Confidence: ${item.confidence}%
+                </div>`;
+            });
+        } else {
+            output += `<div class="error">
+                        No matching symptoms detected from image.
+                       </div>`;
+        }
+
+        document.getElementById("result").innerHTML = output;
+    });
+}
+
+/* History */
+function loadHistory() {
+    fetch("/history")
+    .then(response => response.json())
+    .then(data => {
+        const historyDiv = document.getElementById("history");
+        historyDiv.innerHTML = "";
+
+        data.forEach(item => {
+            historyDiv.innerHTML += `
+            <div class="history-item">
+                <strong>Symptoms:</strong> ${item.symptoms}<br>
+                <strong>Disease:</strong> ${item.disease}<br>
+                <strong>Confidence:</strong> ${item.confidence}%<br>
+                <small>${item.timestamp}</small>
+            </div>`;
+        });
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+    min-height: 100vh;
+    color: #0f172a;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+    background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    padding: 20px 24px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+.main-card {
+    max-width: 1100px;
+    margin: -30px auto 40px;
+    background: white;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   INPUT AREA
+========================= */
+.input-area {
+    display: flex;
+    gap: 14px;
+    background: #f1f5f9;
+    padding: 14px;
+    border-radius: 16px;
+}
+
+.input-area input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+}
+
+.input-area input:focus {
+    outline: none;
+}
+
+.input-area button {
+    padding: 12px 26px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.input-area button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(37,99,235,0.3);
+}
+
+/* =========================
+   SYMPTOMS SECTION
+========================= */
+.symptom-section {
+    margin-top: 30px;
+}
+
+.symptom-section h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+
+/* SCROLLABLE GRID */
+.symptom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* CUSTOM SCROLLBAR */
+.symptom-grid::-webkit-scrollbar {
+    width: 6px;
+}
+.symptom-grid::-webkit-scrollbar-thumb {
+    background: #c7d2fe;
+    border-radius: 10px;
+}
+
+/* SYMPTOM CARD */
+.symptom-btn {
+    background: linear-gradient(180deg, #f8fafc, #eef2ff);
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #e5e7eb;
+    transition: all 0.25s ease;
+}
+
+.symptom-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 22px rgba(99,102,241,0.2);
+}
+
+.symptom-btn.active {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: white;
+    border: none;
+}
+
+/* =========================
+   RESULT CARD
+========================= */
+.result-card {
+    margin-top: 30px;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    border-radius: 20px;
+    padding: 26px;
+    border: 1px solid #e5e7eb;
+}
+
+.result-card h2 {
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.confidence {
+    margin-top: 8px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+/* PROGRESS BAR */
+.progress {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    width: 0%;
+}
+
+/* LISTS */
+.result-card ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.result-card li {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+.error-box {
+    margin-top: 20px;
+    padding: 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .main-card {
+        padding: 20px;
+        margin: -20px 10px 30px;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    .input-area button {
+        width: 100%;
+    }
+
+    .symptom-grid {
+        max-height: 260px;
+    }
+}

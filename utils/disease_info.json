@@ -1,0 +1,14 @@
+{
+  "Common Cold": {
+    "precautions": ["Hand washing", "Avoid crowds"],
+    "remedies": ["Rest", "Hydration", "Steam"]
+  },
+  "Viral Fever": {
+    "precautions": ["Isolation", "Hydration"],
+    "remedies": ["Paracetamol", "ORS"]
+  },
+  "Migraine": {
+    "precautions": ["Avoid triggers", "Regular sleep"],
+    "remedies": ["Dark room", "Ibuprofen"]
+  }
+}

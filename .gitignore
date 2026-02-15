@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Large model - keep locally only (GitHub LFS max 2GB per file)
+models/symptom_model.joblib
+
+# Local DB
+*.db
+healthbot.db
+health.db
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
